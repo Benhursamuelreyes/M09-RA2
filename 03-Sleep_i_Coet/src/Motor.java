@@ -20,27 +20,26 @@ public class Motor extends Thread {
 
     @Override
     public void run() {
-        while (true) {
-            try {
+        try {
+            while (!(haArrencat && potenciaObjectiu == 0 && potenciaActual == 0)) {
                 Thread.sleep(1000 + (int) (Math.random() * 1001));
-            } catch (InterruptedException e) {
-                System.err.println("Motor " + numMotor + " interrumpido");
-                interrupt();
-                return;
+                while (potenciaActual != potenciaObjectiu) {
+                    if (potenciaActual < potenciaObjectiu) {
+                        potenciaActual++;
+                        System.out.println("Motor " + numMotor + ": Incre. Objectiu: " + potenciaObjectiu + " Actual: " + potenciaActual);
+                    } else if (potenciaActual > potenciaObjectiu) {
+                        potenciaActual--;
+                        System.out.println("Motor " + numMotor + ": Decre. Objectiu: " + potenciaObjectiu + " Actual: " + potenciaActual);
+                    }
+                    Thread.sleep(1000 + (int) (Math.random() * 1001));
+                }
+                if (haArrencat && potenciaObjectiu != 0) {
+                    System.out.println("Motor " + numMotor + ": FerRes Objectiu: " + potenciaObjectiu + " Actual: " + potenciaActual);
+                }
             }
-
-            if (potenciaActual < potenciaObjectiu) {
-                potenciaActual++;
-                System.out.println("Motor " + numMotor + ": Incre. Objectiu: " + potenciaObjectiu + " Actual: " + potenciaActual);
-            } else if (potenciaActual > potenciaObjectiu) {
-                potenciaActual--;
-                System.out.println("Motor " + numMotor + ": Decre. Objectiu: " + potenciaObjectiu + " Actual: " + potenciaActual);
-            } else if (haArrencat) {
-                System.out.println("Motor " + numMotor + ": FerRes Objectiu: " + potenciaObjectiu + " Actual: " + potenciaActual);
-            }
-            if (haArrencat && potenciaObjectiu == 0 && potenciaActual == 0) {
-                return;
-            }
+        } catch (InterruptedException e) {
+            System.err.println("Motor " + numMotor + " interrumpido");
+            interrupt();
         }
     }
 }
