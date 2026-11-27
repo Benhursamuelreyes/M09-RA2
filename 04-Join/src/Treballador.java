@@ -20,8 +20,29 @@ public class Treballador extends Thread {
         this.rnd = new Random();
     }
 
+    public int getEdat() {
+        return edat_actual;
+    }
+
+    public float getCobrat() {
+        return cobrat;
+    }
+
+    public void cobra() {
+        cobrat += sou_anual_brut / 12;
+    }
+
+    public void pagaImpostos() {
+        cobrat -= (sou_anual_brut / 12) * 0.24f;
+    }
+
     @Override
     public void run() {
-        //vasio
+        for (edat_actual = edat_inici_treball; edat_actual < edat_fi_treball; edat_actual++) {
+            for (int mes = 0; mes < 12; mes++) {
+                cobra();
+                pagaImpostos();
+            }
+        }
     }
 }
