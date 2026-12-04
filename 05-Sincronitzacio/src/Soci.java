@@ -20,6 +20,21 @@ public class Soci extends Thread {
 
     @Override
     public void run() {
-        // TODO Auto-generated method stub
+        for (int mes = 0; mes < maxAnys * 12; mes++) {
+            synchronized (compte) {
+                if (mes % 2 == 0) {
+                    compte.setSaldo(compte.getSaldo() + aportacio);
+                } else {
+                    compte.setSaldo(compte.getSaldo() - aportacio);
+                }
+            }
+            try {
+                Thread.sleep(rnd.nextInt(esperaMax));
+            } catch (InterruptedException e) {
+                System.err.println("la espera ha sido interrumpida. " + getName());
+                interrupt();
+                return;
+            }
+        }
     }
 }
