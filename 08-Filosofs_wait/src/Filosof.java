@@ -68,8 +68,8 @@ public class Filosof extends Thread {
             System.out.println(getName() + " intenta agafar forquilla esquerra");
             agafarForquillaEsquerra();
             if (agafarForquillaDreta()) {
-                System.out.println(getName() + " té forquilles esq(" + forquillaEsquerra
-                        + ") dreta(" + forquillaDreta + ") i gana:" + gana);
+                System.out.println(getName() + " té forquilles esq(" + forquillaEsquerra.getNumero()
+                        + ") dreta(" + forquillaDreta.getNumero() + ") i gana:" + gana);
                 return;
             }
             synchronized (forquillaEsquerra) {
@@ -77,7 +77,7 @@ public class Filosof extends Thread {
                 forquillaEsquerra.notifyAll();
             }
             gana++;
-            Thread.sleep(500 + rnd.nextInt(1001));
+            Thread.sleep(500 + rnd.nextInt(501));
         }
     }
 
@@ -85,7 +85,9 @@ public class Filosof extends Thread {
         agafarForquilles();
         gana = 0;
         System.out.println(getName() + " menja");
-        Thread.sleep(500 + rnd.nextInt(1001));
+        Thread.sleep(1000 + rnd.nextInt(1001));
+        System.out.println(getName() + " ha acabat de menjar");
+        dixarForquilles();
     }
 
     public void pensar() throws InterruptedException {
